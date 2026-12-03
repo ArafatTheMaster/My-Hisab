@@ -601,14 +601,16 @@ function mkInv(){const d=v('nd');if(!d)return;let iv=INV().find(x=>x.d==d);
 function delInv(){if(!confirm('Delete this whole list? (Expenses already added stay.)'))return;S.inv=INV().filter(x=>x.id!=SID);SID=null;EII=null;sv();R()}
 function invCard(v){const t=v.items.reduce((a,x)=>a+iT(x),0),b=v.items.filter(x=>x.dn).length,n=v.items.length,dt=new Date(v.d+'T00:00:00');
  return `<button class="ic" onclick="SID=${v.id};R();scrollTo(0,0)"><div class="icd"><b>${dt.getDate()}</b><small>${dt.toLocaleDateString('en-GB',{month:'short'})}</small></div><div class="icm"><b>${dt.toLocaleDateString('en-GB',{weekday:'long'})}</b><small>${n} item${n==1?'':'s'} · ${b} bought</small><div class="tr" style="height:6px;margin-top:8px"><i style="width:${n?b/n*100:0}%;background:linear-gradient(90deg,var(--ok),#2dd4bf)"></i></div></div><b class="icp">${f(t)}</b></button>`}
+function invTot(v){return v.items.reduce((a,x)=>a+iT(x),0)}
 function vDW(){
  const iv=SID?INV().find(x=>x.id==SID):null;if(iv)return vInv(iv);SID=null;
- const L=INV().slice().sort((a,b)=>a.d<b.d?1:-1),gm={};L.forEach(v=>{const k=v.d.slice(0,7);(gm[k]=gm[k]||[]).push(v)});
- const mk=Object.keys(gm).sort().reverse(),mt=k=>gm[k].reduce((a,v)=>a+v.items.reduce((s,x)=>s+iT(x),0),0);
- return `<div class="gl"><h2>🗓 Create a list for a date</h2><p class="mu" style="margin-top:0">Pick a date and create that day's bazar list, like an invoice. Add items with quantity and unit price and the total is calculated for you.</p>
+ const all=INV().slice().sort((a,b)=>a.d<b.d?1:-1),gm={};
+ all.forEach(v=>{const m=v.d.slice(0,7);(gm[m]=gm[m]||[]).push(v)});
+ const ms=Object.keys(gm).sort().reverse();
+ const grp=m=>`<div class="gl"><div class="hd"><h2 style="margin:0">${bmn(m)}${m==M?' <span class="chip">selected</span>':''}</h2><b style="color:var(--ac)">${f(gm[m].reduce((a,v)=>a+invTot(v),0))}</b></div><p class="mu" style="margin:4px 0 0">${gm[m].length} list${gm[m].length==1?'':'s'}</p><div style="display:grid;gap:10px;margin-top:12px">${gm[m].map(invCard).join('')}</div></div>`;
+ return `<div class="gl"><h2>🗓 Create a list for a date</h2><p class="mu" style="margin-top:0">Pick a date and create that day's bazar list, like an invoice. Add items with quantity and unit price and the total is calculated for you. All saved lists stay here month after month.</p>
  <div class="row"><input id="nd" type="date" value="${tz.slice(0,10)}"><button class="bt" onclick="mkInv()">+ Create / Open list</button></div></div>
- ${mk.length?mk.map(k=>`<div class="gl"><div class="hd"><h2 style="margin:0">${bmn(k)}</h2><b style="color:var(--ac)">${f(mt(k))}</b></div><p class="mu" style="margin:4px 0 0">${gm[k].length} list${gm[k].length==1?'':'s'} in this month</p>
- <div style="display:grid;gap:10px;margin-top:12px">${gm[k].map(invCard).join('')}</div></div>`).join(''):`<div class="gl"><p class="mu" style="text-align:center;margin:18px 0">No lists yet ✨</p></div>`}
+ ${ms.length?ms.map(grp).join(''):'<div class="gl"><p class="mu" style="text-align:center;margin:18px 0">No lists yet ✨</p></div>'}
  <div class="gl"><h2>💲 Saved unit prices</h2><p class="mu" style="margin-top:0">Prices are remembered when you add an item and auto-fill next time. Changing a price only affects <b>new</b> items — past lists keep the price they were bought at.</p>
  ${PB().length?PB().slice().sort((a,b)=>a.n.localeCompare(b.n)).map(pbRow).join(''):'<p class="mu" style="text-align:center;margin:14px 0">No saved prices yet. Add an item with a unit price ✨</p>'}</div>`}
 function pbRow(p){
@@ -624,7 +626,7 @@ function vInv(iv){
  const ed=EII?I.find(a=>a.id==EII):null,dv=ed||{n:'',u:LU,q:'',up:''};
  return `<div class="gl"><div class="hd" style="margin-bottom:12px"><button class="sm" onclick="SID=null;EII=null;R()">← All lists</button><button class="sm" onclick="delInv()">🗑 Delete list</button></div>
  <div class="hero"><small>BAZAR LIST · INVOICE</small><b style="font-size:1.7rem">${f(tot)}</b><span class="mu">${dlong(iv.d)}</span><br><span class="mu" style="font-size:.78rem">No. INV-${iv.d.replace(/-/g,'')} · ${I.length} item${I.length==1?'':'s'}</span></div>
- <div class="tr" style="height:10px;margin-top:12px"><i style="width:${pc}%;background:linear-gradient(90deg,var(--ok),#2dd4bf)"></i></div><div class="mu" style="margin-top:6px">${pc}% bought</div>${I.length?`<div class="row" style="margin:14px 0 0"><button class="bt" onclick="invPDF(false)">📄 Invoice PDF</button><button class="bt" style="background:linear-gradient(135deg,#6ee7a0,#22c55e 55%,#15803d);color:#06210f" onclick="invPDF(true)">🟢 WhatsApp Share</button></div>`:''}</div>
+ <div class="tr" style="height:10px;margin-top:12px"><i style="width:${pc}%;background:linear-gradient(90deg,var(--ok),#2dd4bf)"></i></div><div class="mu" style="margin-top:6px">${pc}% bought</div>${I.length?`<div class="row" style="margin:14px 0 0;grid-template-columns:repeat(3,1fr)"><button class="bt" onclick="invPDF('dl')">📄 Invoice PDF</button><button class="bt" style="background:linear-gradient(135deg,#a5b4fc,#6366f1 55%,#4338ca);color:#fff" onclick="invPDF('view')">👁 View PDF</button><button class="bt" style="background:linear-gradient(135deg,#6ee7a0,#22c55e 55%,#15803d);color:#06210f" onclick="invPDF('share')">📤 Share</button></div>`:''}</div>
  <div class="gl"><h2>${ed?'✏️ Edit item':'➕ Add item'}</h2>
  <div class="row" style="grid-template-columns:1fr 112px"><div class="ac"><input id="xn" autocomplete="off" placeholder="Item name (e.g. চাল)" value="${e(dv.n)}" oninput="sug(this)" onfocus="sug(this)" onkeydown="if(event.key=='Enter')aX()"><div id="sg" style="display:none"></div></div>
  <select id="xu" onchange="ivCalc()">${UN.map(u=>`<option${u==dv.u?' selected':''}>${u}</option>`).join('')}</select></div>
@@ -696,17 +698,23 @@ function mkPDF(jp,w,h){const en=new TextEncoder(),parts=[],offs=[];let len=0;
  str('trailer\n<< /Size '+(N+1)+' /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF');
  return new Blob(parts,{type:'application/pdf'})}
 function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
-async function invPDF(share){
+async function invPDF(mode){
+ if(mode===true)mode='share';if(mode===false||!mode)mode='dl';
  const iv=INV().find(x=>x.id==SID);if(!iv||!iv.items.length)return alert('আগে লিস্টে আইটেম যোগ করুন');
  const tot=iv.items.reduce((a,x)=>a+iT(x),0),bt=iv.items.filter(x=>x.dn).reduce((a,x)=>a+iT(x),0);
  const txt='🧾 Bazar Invoice INV-'+iv.d.replace(/-/g,'')+'\n📅 '+dlong(iv.d)+'\n🛒 '+iv.items.length+' items\n💰 Total: '+fp(tot)+'\n✅ Bought: '+fp(bt)+'\n⏳ Remaining: '+fp(tot-bt)+'\n— My Hisab';
  const name='Invoice-INV-'+iv.d.replace(/-/g,'')+'.pdf';
+ let w=null;
+ if(mode=='view'){try{w=window.open('','_blank');if(w&&w.document)w.document.title='Generating PDF…'}catch(x){w=null}}
  try{const blob=await invBuild(iv),file=new File([blob],name,{type:'application/pdf'});
-  if(!share){dlBlob(blob,name);return}
+  if(mode=='dl'){dlBlob(blob,name);return}
+  if(mode=='view'){const u=URL.createObjectURL(blob);
+   if(w&&!w.closed){w.location.href=u}else{const w2=window.open(u,'_blank');if(!w2)dlBlob(blob,name)}
+   setTimeout(()=>URL.revokeObjectURL(u),6e5);return}
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Bazar Invoice',text:txt});return}
   dlBlob(blob,name);window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
-  alert('এই ডিভাইসে সরাসরি ফাইল শেয়ার সম্ভব নয়। PDF ডাউনলোড হয়েছে — WhatsApp-এ ফাইলটি অ্যাটাচ করে পাঠান।')}
- catch(x){if(x&&x.name=='AbortError')return;alert('PDF তৈরি করা যায়নি: '+(x&&x.message||x))}}
+  alert('এই ডিভাইসে সরাসরি ফাইল শেয়ার সম্ভব নয়। PDF ডাউনলোড হয়েছে — যেকোনো অ্যাপে ফাইলটি অ্যাটাচ করে পাঠান।')}
+ catch(x){try{w&&w.close()}catch(z){}if(x&&x.name=='AbortError')return;alert('PDF তৈরি করা যায়নি: '+(x&&x.message||x))}}
 function aX(){const n=v('xn');if(!n){$('#xn').focus();return}const q=parseQ(v('xq'));if(!q||q<=0){alert('Please enter a quantity');$('#xq').focus();return}
  const iv=INV().find(x=>x.id==SID);if(!iv)return;const o={n,u:$('#xu').value,q,up:nv('xp')||0};
  if(EII){Object.assign(iv.items.find(x=>x.id==EII),o);EII=null}else{iv.items.push({id:Date.now(),...o,dn:false});savePB(o.n,o.u,o.up)}
