@@ -338,7 +338,7 @@ function vWish(){
  <div class="kc" style="min-height:96px"><small>বাকি আছে</small><div class="vv"><b class="bad">${f(pe)}</b></div><div class="sb">${P.length} টি আইটেম</div></div>
  <div class="kc" style="min-height:96px"><small>কেনা হয়েছে</small><div class="vv"><b class="ok">${f(dn)}</b></div><div class="sb">${D.length} টি আইটেম</div></div></div>
  <div class="tr" style="height:10px;margin-top:12px"><i style="width:${pc}%;background:linear-gradient(90deg,var(--ok),#2dd4bf)"></i></div>
- <div class="mu" style="margin-top:6px;display:flex;justify-content:space-between"><span>${pc}% কেনা সম্পন্ন</span>${cr?`<span class="bad">জরুরি বাকি: ${f(cr)}</span>`:'<span></span>'}</div></div>
+ <div class="mu" style="margin-top:6px;display:flex;justify-content:space-between"><span>${pc}% কেনা সম্পন্ন</span>${cr?`<span class="bad">জরুরি বাকি: ${f(cr)}</span>`:'<span></span>'}</div>${A.length?`<div class="row" style="margin:14px 0 0"><button class="bt" onclick="wishPDF(false)">📄 Invoice PDF</button><button class="bt" style="background:linear-gradient(135deg,#6ee7a0,#22c55e 55%,#15803d);color:#06210f" onclick="wishPDF(true)">🟢 WhatsApp Share</button></div>`:''}</div>
  <div class="gl"><h2>${ed?'✏️ আইটেম এডিট করুন':'➕ নতুন আইটেম'}</h2>
  <div class="fld"><label>আইটেমের নাম</label><input id="sn" placeholder="যেমন: চাল" value="${e(dv.n)}"></div>
  <div class="row"><div class="fld"><label>পরিমাণ</label><input id="sq" placeholder="যেমন: 2 kg" value="${e(dv.q)}"></div><div class="fld"><label>আনুমানিক দাম (৳)</label><input id="sp" type="text" inputmode="decimal" oninput="fm(this)" placeholder="0" value="${cm(dv.pr)}"></div></div>
@@ -556,7 +556,7 @@ const g2={
  Bundle:'পুদিনা পাতা|পেঁয়াজ কলি|মূলা শাক|পাট শাক|হেলেঞ্চা শাক|লাউ ডগা|কচুর শাক|কচুর লতি|সজনে ডাঁটা|থানকুনি পাতা|শুশনি শাক|গিমা শাক|সরিষা শাক|মেথি শাক|বথুয়া শাক|নটে শাক|কাঁচা মরিচ আঁটি|কলমি|পালং|পুঁই ডাটা|ডাঁটা শাক|ধনে পাতা আঁটি|সবুজ পেঁয়াজ'};
 for(const u in g2)g2[u].split('|').forEach(n=>{if(!D0[n])D0[n]={u}});
 })();
-const iT=x=>x.u=='Gram'?(+x.q||0)/100*(+x.up||0):(+x.q||0)*(+x.up||0);
+const iT=x=>x.u=='Gram'?(+x.q||0)/100*(+x.up||0):(+x.q||0)*(+x.up||0);window.__iT=iT;
 const fp=n=>'৳'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
 const fq=n=>String(+Number(n).toFixed(2));
 const fqd=n=>{n=+n;const w=Math.floor(n+1e-9),r=Math.round((n-w)*100)/100,m={0.25:'¼',0.5:'½',0.75:'¾'}[r];return m?String(w||'')+m:fq(n)};
@@ -603,11 +603,12 @@ function invCard(v){const t=v.items.reduce((a,x)=>a+iT(x),0),b=v.items.filter(x=
  return `<button class="ic" onclick="SID=${v.id};R();scrollTo(0,0)"><div class="icd"><b>${dt.getDate()}</b><small>${dt.toLocaleDateString('en-GB',{month:'short'})}</small></div><div class="icm"><b>${dt.toLocaleDateString('en-GB',{weekday:'long'})}</b><small>${n} item${n==1?'':'s'} · ${b} bought</small><div class="tr" style="height:6px;margin-top:8px"><i style="width:${n?b/n*100:0}%;background:linear-gradient(90deg,var(--ok),#2dd4bf)"></i></div></div><b class="icp">${f(t)}</b></button>`}
 function vDW(){
  const iv=SID?INV().find(x=>x.id==SID):null;if(iv)return vInv(iv);SID=null;
- const L=INV().filter(x=>x.d.slice(0,7)==M).sort((a,b)=>a.d<b.d?1:-1),tot=L.reduce((a,v)=>a+v.items.reduce((s,x)=>s+iT(x),0),0);
+ const all=INV().slice().sort((a,b)=>a.d<b.d?1:-1),ms=[...new Set(all.map(x=>x.d.slice(0,7)))];
+ const grp=ms.map(m=>{const L=all.filter(x=>x.d.slice(0,7)==m),tot=L.reduce((a,v)=>a+v.items.reduce((s,x)=>s+iT(x),0),0);
+  return `<div class="gl"><div class="hd"><h2 style="margin:0">${bmn(m)}</h2><b style="color:var(--ac)">${f(tot)}</b></div><p class="mu" style="margin:4px 0 0">${L.length} list${L.length==1?'':'s'} this month</p><div style="display:grid;gap:10px;margin-top:12px">${L.map(invCard).join('')}</div></div>`}).join('');
  return `<div class="gl"><h2>🗓 Create a list for a date</h2><p class="mu" style="margin-top:0">Pick a date and create that day's bazar list, like an invoice. Add items with quantity and unit price and the total is calculated for you.</p>
  <div class="row"><input id="nd" type="date" value="${tz.slice(0,10)}"><button class="bt" onclick="mkInv()">+ Create / Open list</button></div></div>
- <div class="gl"><div class="hd"><h2 style="margin:0">${bmn(M)}</h2><b style="color:var(--ac)">${f(tot)}</b></div><p class="mu" style="margin:4px 0 0">${L.length} list${L.length==1?'':'s'} this month · change month at the top</p>
- ${L.length?`<div style="display:grid;gap:10px;margin-top:12px">${L.map(invCard).join('')}</div>`:'<p class="mu" style="text-align:center;margin:18px 0">No lists in this month yet ✨</p>'}</div>
+ ${grp||'<div class="gl"><p class="mu" style="text-align:center;margin:18px 0">No lists yet ✨</p></div>'}
  <div class="gl"><h2>💲 Saved unit prices</h2><p class="mu" style="margin-top:0">Prices are remembered when you add an item and auto-fill next time. Changing a price only affects <b>new</b> items — past lists keep the price they were bought at.</p>
  ${PB().length?PB().slice().sort((a,b)=>a.n.localeCompare(b.n)).map(pbRow).join(''):'<p class="mu" style="text-align:center;margin:14px 0">No saved prices yet. Add an item with a unit price ✨</p>'}</div>`}
 function pbRow(p){
@@ -647,27 +648,28 @@ function invPage(first,iv){const cv=document.createElement('canvas');cv.width=IW
  c.fillStyle=gl;c.beginPath();c.arc(66,first?66:39,22,0,7);c.fill();c.fillStyle='#1a1405';c.font='700 24px '+IFF;c.textAlign='center';c.fillText('৳',66,(first?66:39)+9);
  c.textAlign='left';c.fillStyle='#f6ecc9';c.font='700 24px '+IFF;c.fillText('My Hisab',100,first?64:46);
  if(first){c.fillStyle='#a1a1b5';c.font='400 12px '+IFF;c.fillText('Budget & Shopping Planner',100,84);
-  c.textAlign='right';c.fillStyle='#d4af37';c.font='700 34px '+IFF;c.fillText('INVOICE',IW-48,70);
-  c.fillStyle='#f5f3ee';c.font='600 13px '+IFF;c.fillText('No. INV-'+iv.d.replace(/-/g,''),IW-48,98);
-  c.fillStyle='#a1a1b5';c.font='400 12px '+IFF;c.fillText(dlong(iv.d),IW-48,120)}
- else{c.textAlign='right';c.fillStyle='#d4af37';c.font='600 13px '+IFF;c.fillText('INVOICE · INV-'+iv.d.replace(/-/g,'')+' (continued)',IW-48,46)}
+  c.textAlign='right';c.fillStyle='#d4af37';c.font='700 34px '+IFF;c.fillText(iv.wish?'WISHLIST':'INVOICE',IW-48,70);
+  c.fillStyle='#f5f3ee';c.font='600 13px '+IFF;c.fillText(iv.wish?'Shopping Wishlist':'No. INV-'+iv.d.replace(/-/g,''),IW-48,98);
+  if(!iv.wish){c.fillStyle='#a1a1b5';c.font='400 12px '+IFF;c.fillText(dlong(iv.d),IW-48,120)}}
+ else{c.textAlign='right';c.fillStyle='#d4af37';c.font='600 13px '+IFF;c.fillText(iv.wish?'WISHLIST (continued)':'INVOICE · INV-'+iv.d.replace(/-/g,'')+' (continued)',IW-48,46)}
  c.textAlign='left';return {cv,c}}
-function invTH(c,y){const g=c.createLinearGradient(40,0,IW-40,0);g.addColorStop(0,'#14122a');g.addColorStop(1,'#241a4e');c.fillStyle=g;rr(c,40,y,IW-80,34,10);c.fill();
- c.fillStyle='#f5d77a';c.font='700 11px '+IFF;c.textAlign='left';c.fillText('#',56,y+22);c.fillText('ITEM',84,y+22);c.fillText('QUANTITY',360,y+22);c.textAlign='right';c.fillText('UNIT PRICE',600,y+22);c.fillText('TOTAL',IW-56,y+22);c.textAlign='left'}
+function invTH(c,y,w){const g=c.createLinearGradient(40,0,IW-40,0);g.addColorStop(0,'#14122a');g.addColorStop(1,'#241a4e');c.fillStyle=g;rr(c,40,y,IW-80,34,10);c.fill();
+ c.fillStyle='#f5d77a';c.font='700 11px '+IFF;c.textAlign='left';c.fillText('#',56,y+22);c.fillText('ITEM',84,y+22);c.fillText('QUANTITY',360,y+22);c.textAlign='right';c.fillText(w?'PRIORITY':'UNIT PRICE',600,y+22);c.fillText('TOTAL',IW-56,y+22);c.textAlign='left'}
 async function invBuild(iv){
+ const iT=x=>iv.wish?(+x.pr||0):window.__iT(x);
  const I=iv.items,tot=I.reduce((a,x)=>a+iT(x),0),bt=I.filter(x=>x.dn).reduce((a,x)=>a+iT(x),0),rem=tot-bt,nb=I.filter(x=>x.dn).length;
  try{if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(x){}
  const pgs=[];let P=invPage(true,iv);pgs.push(P);let c=P.c,y;
  const card=(x,w,lb,vl)=>{c.fillStyle='#fff';rr(c,x,198,w,62,12);c.fill();c.strokeStyle='#eadfb8';c.lineWidth=1;c.stroke();c.fillStyle='#8a7a4a';c.font='600 10px '+IFF;c.fillText(lb,x+14,218);c.fillStyle='#1a1405';c.font='700 14px '+IFF;c.fillText(ell(c,vl,w-28),x+14,243)};
- card(40,300,'BILL DATE',dlong(iv.d));card(352,170,'ITEMS',I.length+(I.length==1?' item':' items'));card(534,220,'PURCHASE STATUS',nb+' of '+I.length+' bought');
- y=282;invTH(c,y);y+=40;
- I.forEach((x,i)=>{if(y+52>IH-80){P=invPage(false,iv);pgs.push(P);c=P.c;y=104;invTH(c,y);y+=40}
+ card(40,300,iv.wish?'LIST':'BILL DATE',iv.wish?'Shopping Wishlist':dlong(iv.d));card(352,170,'ITEMS',I.length+(I.length==1?' item':' items'));card(534,220,'PURCHASE STATUS',nb+' of '+I.length+' bought');
+ y=282;invTH(c,y,iv.wish);y+=40;
+ I.forEach((x,i)=>{if(y+52>IH-80){P=invPage(false,iv);pgs.push(P);c=P.c;y=104;invTH(c,y,iv.wish);y+=40}
   if(i%2==0){c.fillStyle='#faf4df';rr(c,40,y-4,IW-80,48,8);c.fill()}
   c.fillStyle='#8a7a4a';c.font='600 12px '+IFF;c.textAlign='left';c.fillText(String(i+1),56,y+22);
   c.fillStyle='#1a1405';c.font='700 14px '+IFF;c.fillText(ell(c,x.n,260),84,y+18);
   c.font='600 10px '+IFF;c.fillStyle=x.dn?'#15803d':'#b45309';c.fillText(x.dn?'✓ Bought':'● Pending',84,y+34);
-  c.fillStyle='#2b2b3a';c.font='500 13px '+IFF;c.fillText(ell(c,QL(x.u,x.q),200),360,y+24);
-  c.textAlign='right';c.fillText(x.up?fp(x.up)+' / '+(x.u=='Gram'?'100g':x.u):'—',600,y+24);
+  c.fillStyle='#2b2b3a';c.font='500 13px '+IFF;c.fillText(ell(c,iv.wish?(x.q||'—'):QL(x.u,x.q),200),360,y+24);
+  c.textAlign='right';c.fillText(iv.wish?(x.p+'% · '+pr(x.p)[0]):(x.up?fp(x.up)+' / '+(x.u=='Gram'?'100g':x.u):'—'),600,y+24);
   c.fillStyle='#1a1405';c.font='700 14px '+IFF;c.fillText(fp(iT(x)),IW-56,y+24);c.textAlign='left';y+=48});
  if(y+190>IH-70){P=invPage(false,iv);pgs.push(P);c=P.c;y=104}
  y+=14;c.strokeStyle='#d4af37';c.lineWidth=1.2;c.beginPath();c.moveTo(40,y);c.lineTo(IW-40,y);c.stroke();y+=26;
@@ -703,6 +705,18 @@ async function invPDF(share){
  try{const blob=await invBuild(iv),file=new File([blob],name,{type:'application/pdf'});
   if(!share){dlBlob(blob,name);return}
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Bazar Invoice',text:txt});return}
+  dlBlob(blob,name);window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+  alert('এই ডিভাইসে সরাসরি ফাইল শেয়ার সম্ভব নয়। PDF ডাউনলোড হয়েছে — WhatsApp-এ ফাইলটি অ্যাটাচ করে পাঠান।')}
+ catch(x){if(x&&x.name=='AbortError')return;alert('PDF তৈরি করা যায়নি: '+(x&&x.message||x))}}
+async function wishPDF(share){
+ const A=S.shop;if(!A.length)return alert('আগে লিস্টে আইটেম যোগ করুন');
+ const items=[...A.filter(x=>!x.dn).sort((a,b)=>b.p-a.p),...A.filter(x=>x.dn)],iv={wish:true,items};
+ const tot=items.reduce((a,x)=>a+(+x.pr||0),0),bt=items.filter(x=>x.dn).reduce((a,x)=>a+(+x.pr||0),0);
+ const txt='🛒 Shopping Wishlist\n📦 '+items.length+' items\n💰 Total: '+fp(tot)+'\n✅ Bought: '+fp(bt)+'\n⏳ Remaining: '+fp(tot-bt)+'\n— My Hisab';
+ const name='Wishlist.pdf';
+ try{const blob=await invBuild(iv),file=new File([blob],name,{type:'application/pdf'});
+  if(!share){dlBlob(blob,name);return}
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Shopping Wishlist',text:txt});return}
   dlBlob(blob,name);window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
   alert('এই ডিভাইসে সরাসরি ফাইল শেয়ার সম্ভব নয়। PDF ডাউনলোড হয়েছে — WhatsApp-এ ফাইলটি অ্যাটাচ করে পাঠান।')}
  catch(x){if(x&&x.name=='AbortError')return;alert('PDF তৈরি করা যায়নি: '+(x&&x.message||x))}}
