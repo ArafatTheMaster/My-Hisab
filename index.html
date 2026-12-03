@@ -166,6 +166,28 @@ details.gl summary{list-style:none}details.gl summary::-webkit-details-marker{di
 .toc{display:flex;flex-direction:column;gap:2px}.tci{display:flex;align-items:center;gap:10px;background:none;border:0;border-bottom:1px dotted rgba(154,107,18,.5);padding:9px 2px;cursor:pointer;font-family:inherit;color:#2b1d0e;text-align:left}.tcn{width:26px;height:26px;border-radius:50%;background:rgba(212,175,55,.3);color:#7a4a06;font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center;flex:none}.tct{flex:1;min-width:0;font-size:.95rem}.tcc{font-size:.72rem;color:#7a5a2a;text-align:right;max-width:38%}.tci.dd .tct{text-decoration:line-through;opacity:.55}.tci.dd .tcc{color:#15803d;font-weight:700;font-size:1rem}
 .tcw{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}.tcw.pu{animation:pu .14s ease}@keyframes pu{50%{transform:scale(.955)}}
 </style>
+<style id="flipcss">
+.fk{display:flex;gap:10px;justify-content:center;margin:6px 0 4px}
+.fk>div{text-align:center;flex:1;max-width:84px}
+.fc{position:relative;width:100%;aspect-ratio:.82;perspective:400px;font-family:"Bebas Neue","Oswald","Impact","Arial Narrow",system-ui,sans-serif;font-weight:700}
+.fc .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:linear-gradient(#3a3a3e,#232326);color:#e9e9ec;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.fc .h b{position:absolute;left:0;right:0;height:200%;display:flex;align-items:center;justify-content:center;font-size:clamp(2.2rem,12vw,3.4rem);line-height:1;font-weight:700;letter-spacing:1px}
+.fc .u{top:0;border-radius:10px 10px 0 0;border-bottom:1px solid #0a0a0c}
+.fc .u b{top:0}
+.fc .d{bottom:0;border-radius:0 0 10px 10px;background:linear-gradient(#1c1c1f,#2b2b2f)}
+.fc .d b{bottom:0}
+.fc .fu,.fc .fd{backface-visibility:hidden;z-index:2}
+.fc .fu{transform-origin:bottom;top:0;border-radius:10px 10px 0 0}
+.fc .fu b{top:0}
+.fc .fd{transform-origin:top;bottom:0;border-radius:0 0 10px 10px;background:linear-gradient(#1c1c1f,#2b2b2f);transform:rotateX(90deg)}
+.fc .fd b{bottom:0}
+.fc.go .fu{animation:fuA .3s ease-in forwards}
+.fc.go .fd{animation:fdA .3s .3s ease-out forwards}
+@keyframes fuA{to{transform:rotateX(-90deg)}}
+@keyframes fdA{to{transform:rotateX(0)}}
+.fc::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#000;z-index:5;opacity:.7}
+.fl{margin-top:8px;font-size:.72rem;letter-spacing:.5px;color:#f59e0b}
+</style>
 </head>
 <body>
 <nav id="nv"></nav>
@@ -295,7 +317,7 @@ var DP=null;
 window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();DP=ev;const b=$('#ib');if(b)b.style.display='block'});
 window.addEventListener('appinstalled',()=>{DP=null;const b=$('#ib');if(b)b.style.display='none'});
 function installApp(){if(DP){DP.prompt();DP=null}$('#pm').style.display='none'}
-const APP_VER='2026.11.24.09';$('#av').textContent=APP_VER;
+const APP_VER='2026.12.03.01';$('#av').textContent=APP_VER;
 const vcmp=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1}return 0};
 async function doUpdate(btn){
  if(!navigator.onLine){alert('No internet connection — you need to be online to update');return}
@@ -404,12 +426,24 @@ const salO=()=>(S.sal&&typeof S.sal=='object')?S.sal:{};
 function salCard(){const o=salO(),t=tz.slice(0,10),has=!!(o.got||o.next),ed=SE||!has;
  let top='';
  if(o.next){const n=dif(t,o.next);
-  top=`<div class="hero"><small>${n<0?'বেতনের তারিখ পার হয়েছে':'বেতন পেতে আর'}</small><b style="font-size:2.6rem">${n==0?'আজ 🎉':bd(Math.abs(n))+' দিন'}</b><span class="mu">${n<0?'দিন আগে ছিল · ':''}পাবো: ${dsh(o.next)}</span></div>`}
+  if(n>0){const L=[['d','দিন'],['h','ঘণ্টা'],['m','মিনিট'],['s','সেকেন্ড']],v0=salParts(o.next);
+   top=`<div class="hero" style="padding:16px 10px"><small>বেতন পেতে আর বাকি</small><div class="fk" data-t="${e(o.next)}">${L.map(x=>{const val=v0[x[0]];return `<div><div class="fc" data-k="${x[0]}" data-v="${val}"><div class="h u"><b>${val}</b></div><div class="h d"><b>${val}</b></div><div class="h fu"><b>${val}</b></div><div class="h fd"><b>${val}</b></div></div><div class="fl">${x[1]}</div></div>`}).join('')}</div><span class="mu">পাবো: ${dsh(o.next)}</span></div>`}
+  else top=`<div class="hero"><small>${n<0?'বেতনের তারিখ পার হয়েছে':'বেতন পেতে আর'}</small><b style="font-size:2.6rem">${n==0?'আজ 🎉':bd(Math.abs(n))+' দিন'}</b><span class="mu">${n<0?'দিন আগে ছিল · ':''}পাবো: ${dsh(o.next)}</span></div>`}
  else top='<p class="mu" style="margin:0 0 6px">বেতন পাওয়ার তারিখ সেট করলে আর কত দিন বাকি তা এখানে গণনা হবে।</p>';
  if(o.got){const g=dif(o.got,t);top+=`<div class="ml" style="margin-top:10px"><span class="mu">✅ শেষ বেতন পেয়েছি</span><b>${dsh(o.got)}<small class="mu"> · ${g==0?'আজ':g>0?bd(g)+' দিন আগে':bd(-g)+' দিন পরে'}</small></b></div>`;
   if(o.next&&dif(o.got,o.next)>0){const tot=dif(o.got,o.next),pc=Math.max(0,Math.min(100,Math.round(g/tot*100)));top+=`<div class="tr" style="height:10px;margin-top:10px"><i style="width:${pc}%;background:linear-gradient(90deg,var(--ac),#a78bfa)"></i></div><div class="mu" style="margin-top:6px">${pc}% সময় পার · মোট ${bd(tot)} দিনের চক্র</div>`}}
  const form=`<div class="row" style="margin:12px 0 0"><div class="fld" style="margin:0"><label>পেয়েছি কবে (শেষ বেতনের তারিখ)</label><input id="sg1" type="date" value="${e(o.got||'')}"></div><div class="fld" style="margin:0"><label>পাবো কবে (পরের বেতনের তারিখ)</label><input id="sg2" type="date" value="${e(o.next||'')}"></div></div><div class="row" style="margin:10px 0 0"><button class="bt" onclick="setSal()">Save</button>${has?'<button class="sm" onclick="SE=false;R()">Cancel</button><button class="sm" onclick="clrSal()">🗑 Clear</button>':''}</div>`;
  return `<div class="gl" style="margin-top:14px"><div class="hd" style="margin-bottom:10px"><h2 style="margin:0">💰 Salary Countdown</h2>${has&&!SE?'<button class="sm" title="Change" onclick="SE=true;R()">✎</button>':''}</div>${top}${ed?form:''}</div>`}
+function salParts(nx){let ms=Math.max(0,sdt(nx).getTime()-Date.now()),p=n=>String(n).padStart(2,'0'),sc=Math.floor(ms/1e3);
+ return {d:p(Math.floor(sc/86400)),h:p(Math.floor(sc%86400/3600)),m:p(Math.floor(sc%3600/60)),s:p(sc%60),z:sc<=0}}
+function salTick(){const k=document.querySelector('.fk');if(!k)return;const v=salParts(k.dataset.t);
+ if(v.z){R();return}
+ k.querySelectorAll('.fc').forEach(c=>{const nv2=v[c.dataset.k];if(c.dataset.v==nv2)return;
+  const old=c.dataset.v;c.dataset.v=nv2;
+  c.querySelector('.u b').textContent=nv2;c.querySelector('.fu b').textContent=old;c.querySelector('.fd b').textContent=nv2;
+  c.classList.remove('go');void c.offsetWidth;c.classList.add('go');
+  clearTimeout(c._t);c._t=setTimeout(()=>{c.querySelector('.d b').textContent=nv2;c.querySelector('.fu b').textContent=nv2;c.classList.remove('go')},620)})}
+setInterval(salTick,250);
 function setSal(){const g=$('#sg1').value,n=$('#sg2').value;if(!g&&!n){alert('অন্তত একটি তারিখ বেছে নিন');return}
  if(g&&n&&n<=g){alert('"পাবো কবে" তারিখ অবশ্যই "পেয়েছি কবে"-র পরে হতে হবে');return}
  S.sal={got:g,next:n};SE=false;sv();R()}
