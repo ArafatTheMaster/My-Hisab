@@ -166,27 +166,29 @@ details.gl summary{list-style:none}details.gl summary::-webkit-details-marker{di
 .toc{display:flex;flex-direction:column;gap:2px}.tci{display:flex;align-items:center;gap:10px;background:none;border:0;border-bottom:1px dotted rgba(154,107,18,.5);padding:9px 2px;cursor:pointer;font-family:inherit;color:#2b1d0e;text-align:left}.tcn{width:26px;height:26px;border-radius:50%;background:rgba(212,175,55,.3);color:#7a4a06;font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center;flex:none}.tct{flex:1;min-width:0;font-size:.95rem}.tcc{font-size:.72rem;color:#7a5a2a;text-align:right;max-width:38%}.tci.dd .tct{text-decoration:line-through;opacity:.55}.tci.dd .tcc{color:#15803d;font-weight:700;font-size:1rem}
 .tcw{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}.tcw.pu{animation:pu .14s ease}@keyframes pu{50%{transform:scale(.955)}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap&text=0123456789" rel="stylesheet">
 <style id="flipcss">
-.fk{display:flex;gap:10px;justify-content:center;margin:6px 0 4px}
-.fk>div{text-align:center;flex:1;max-width:84px}
-.fc{position:relative;width:100%;aspect-ratio:.82;perspective:400px;font-family:"Bebas Neue","Oswald","Impact","Arial Narrow",system-ui,sans-serif;font-weight:700}
-.fc .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:linear-gradient(#3a3a3e,#232326);color:#e9e9ec;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.fc .h b{position:absolute;left:0;right:0;height:200%;display:flex;align-items:center;justify-content:center;font-size:clamp(2.2rem,12vw,3.4rem);line-height:1;font-weight:700;letter-spacing:1px}
-.fc .u{top:0;border-radius:10px 10px 0 0;border-bottom:1px solid #0a0a0c}
-.fc .u b{top:0}
-.fc .d{bottom:0;border-radius:0 0 10px 10px;background:linear-gradient(#1c1c1f,#2b2b2f)}
-.fc .d b{bottom:0}
+.hero.sfh{background:radial-gradient(120% 140% at 50% 0%,#2c2c31 0%,#16161a 55%,#0e0e11 100%);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.45);padding:18px 12px 14px}
+.hero.sfh small{font-size:.8rem;letter-spacing:2.5px;color:#f1efe8;font-weight:700;margin-bottom:14px;text-transform:uppercase}
+.fk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:100%;box-sizing:border-box;margin:0 0 6px}
+.fk>div{min-width:0;text-align:center}
+.fc{position:relative;width:100%;aspect-ratio:.86;perspective:500px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.fc .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;margin:0}
+.fc .h b{position:absolute;left:0;right:0;height:200%;margin:0;display:flex;align-items:center;justify-content:center;font-family:"Oswald","Bebas Neue","Impact","Arial Narrow",sans-serif;font-weight:600;font-size:clamp(2.6rem,14.5vw,4rem);line-height:1;letter-spacing:1px;color:#ececef;text-shadow:0 2px 3px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
+.fc .u,.fc .fu{top:0;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#404045 0%,#2b2b2f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -8px 12px -8px rgba(0,0,0,.6)}
+.fc .d,.fc .fd{bottom:0;border-radius:0 0 12px 12px;background:linear-gradient(180deg,#1b1b1e 0%,#2a2a2e 100%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08),inset 0 8px 12px -8px rgba(0,0,0,.7)}
+.fc .u b,.fc .fu b{top:0}.fc .d b,.fc .fd b{bottom:0}
 .fc .fu,.fc .fd{backface-visibility:hidden;z-index:2}
-.fc .fu{transform-origin:bottom;top:0;border-radius:10px 10px 0 0}
-.fc .fu b{top:0}
-.fc .fd{transform-origin:top;bottom:0;border-radius:0 0 10px 10px;background:linear-gradient(#1c1c1f,#2b2b2f);transform:rotateX(90deg)}
-.fc .fd b{bottom:0}
+.fc .fu{transform-origin:bottom}
+.fc .fd{transform-origin:top;transform:rotateX(90deg)}
 .fc.go .fu{animation:fuA .3s ease-in forwards}
 .fc.go .fd{animation:fdA .3s .3s ease-out forwards}
 @keyframes fuA{to{transform:rotateX(-90deg)}}
 @keyframes fdA{to{transform:rotateX(0)}}
-.fc::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#000;z-index:5;opacity:.7}
-.fl{margin-top:8px;font-size:.72rem;letter-spacing:.5px;color:#f59e0b}
+.fc::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#050506;z-index:5;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.fc::before{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:10px;margin-top:-5px;z-index:4;background:radial-gradient(circle at 0 50%,#0a0a0c 3px,transparent 4px) left/50% 100% no-repeat,radial-gradient(circle at 100% 50%,#0a0a0c 3px,transparent 4px) right/50% 100% no-repeat}
+.fl{margin-top:10px;font-size:.74rem;letter-spacing:.6px;color:#f59e0b;font-weight:600;text-align:center;display:block}
+.hero.sfh>.mu{display:block;margin-top:6px;color:#b9b6c8}
 </style>
 </head>
 <body>
@@ -317,7 +319,7 @@ var DP=null;
 window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();DP=ev;const b=$('#ib');if(b)b.style.display='block'});
 window.addEventListener('appinstalled',()=>{DP=null;const b=$('#ib');if(b)b.style.display='none'});
 function installApp(){if(DP){DP.prompt();DP=null}$('#pm').style.display='none'}
-const APP_VER='2026.12.03.01';$('#av').textContent=APP_VER;
+const APP_VER='2026.12.03.02';$('#av').textContent=APP_VER;
 const vcmp=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1}return 0};
 async function doUpdate(btn){
  if(!navigator.onLine){alert('No internet connection — you need to be online to update');return}
@@ -427,7 +429,7 @@ function salCard(){const o=salO(),t=tz.slice(0,10),has=!!(o.got||o.next),ed=SE||
  let top='';
  if(o.next){const n=dif(t,o.next);
   if(n>0){const L=[['d','দিন'],['h','ঘণ্টা'],['m','মিনিট'],['s','সেকেন্ড']],v0=salParts(o.next);
-   top=`<div class="hero" style="padding:16px 10px"><small>বেতন পেতে আর বাকি</small><div class="fk" data-t="${e(o.next)}">${L.map(x=>{const val=v0[x[0]];return `<div><div class="fc" data-k="${x[0]}" data-v="${val}"><div class="h u"><b>${val}</b></div><div class="h d"><b>${val}</b></div><div class="h fu"><b>${val}</b></div><div class="h fd"><b>${val}</b></div></div><div class="fl">${x[1]}</div></div>`}).join('')}</div><span class="mu">পাবো: ${dsh(o.next)}</span></div>`}
+   top=`<div class="hero sfh"><small>বেতন পেতে আর বাকি</small><div class="fk" data-t="${e(o.next)}">${L.map(x=>{const val=v0[x[0]];return `<div><div class="fc" data-k="${x[0]}" data-v="${val}"><div class="h u"><b>${val}</b></div><div class="h d"><b>${val}</b></div><div class="h fu"><b>${val}</b></div><div class="h fd"><b>${val}</b></div></div><div class="fl">${x[1]}</div></div>`}).join('')}</div><span class="mu">পাবো: ${dsh(o.next)}</span></div>`}
   else top=`<div class="hero"><small>${n<0?'বেতনের তারিখ পার হয়েছে':'বেতন পেতে আর'}</small><b style="font-size:2.6rem">${n==0?'আজ 🎉':bd(Math.abs(n))+' দিন'}</b><span class="mu">${n<0?'দিন আগে ছিল · ':''}পাবো: ${dsh(o.next)}</span></div>`}
  else top='<p class="mu" style="margin:0 0 6px">বেতন পাওয়ার তারিখ সেট করলে আর কত দিন বাকি তা এখানে গণনা হবে।</p>';
  if(o.got){const g=dif(o.got,t);top+=`<div class="ml" style="margin-top:10px"><span class="mu">✅ শেষ বেতন পেয়েছি</span><b>${dsh(o.got)}<small class="mu"> · ${g==0?'আজ':g>0?bd(g)+' দিন আগে':bd(-g)+' দিন পরে'}</small></b></div>`;
