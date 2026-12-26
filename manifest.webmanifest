@@ -1,13 +1,13 @@
 {
-  "name": "My Hisab",
-  "short_name": "My Hisab",
+  "name": "Excellence",
+  "short_name": "Excellence",
   "description": "হিসাব, রুটিন, কাজ ও শিডিউল",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#a5152a",
-  "theme_color": "#a5152a",
+  "background_color": "#0b0a16",
+  "theme_color": "#0b0a16",
   "lang": "bn",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
