@@ -1,15 +1,15 @@
-// My Hisab service worker (v3)
+// My Hisab service worker (v4)
 // - index.html / page loads: ALWAYS network-first (so new versions are never hidden by cache); cache is only an offline fallback
 // - version checks (?cv=...) go straight to the network
 // - everything else (icons, Firebase scripts): fast from cache, refreshed in the background
-const V='hisab-v3';
+const V='hisab-v4';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);
   if(r.method!=='GET')return;
-  const ok=u.origin===location.origin||u.hostname==='www.gstatic.com';
+  const ok=u.origin===location.origin||['www.gstatic.com','fonts.googleapis.com','fonts.gstatic.com'].includes(u.hostname);
   if(!ok)return;
   if(u.origin===location.origin&&u.searchParams.has('cv'))return; // update check -> network only
   const isPage=r.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('index.html');
@@ -28,3 +28,4 @@ self.addEventListener('fetch',e=>{
     return res||(r.mode==='navigate'?c.match('index.html'):Response.error());
   }));
 });
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>l.length?l[0].focus():clients.openWindow('./')))});

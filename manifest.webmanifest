@@ -1,13 +1,13 @@
 {
   "name": "My Hisab",
   "short_name": "My Hisab",
-  "description": "আয়, খরচ, সঞ্চয় ও শপিংয়ের হিসাব",
+  "description": "হিসাব, রুটিন, কাজ ও শিডিউল",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#07070d",
-  "theme_color": "#0a0a14",
+  "background_color": "#a5152a",
+  "theme_color": "#a5152a",
   "lang": "bn",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
