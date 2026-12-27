@@ -280,6 +280,7 @@ img.ava{object-fit:cover}.bph{border:0;padding:0;background:none;border-radius:5
 :root[data-skin=mac] :is(.hero,.vh,.day,.ctot,#lk){border-color:#dbe4f0}:root[data-skin=mac] :is(.hero:not(.sfh),.vh,#lk) :is(.mu,small,div,b,span:not(.pill):not(.tag)){color:#1d1d1f!important}:root[data-skin=mac] :is(.hero:not(.sfh),.vh) :is(.mu,small){color:#4d4d55!important}:root[data-skin=mac] :is(.hero,.vh) :is(.sm,button:not(.bt)){color:#1d1d1f;background:#fff;border-color:#dbe0ea}
 :root[data-skin=mac] .av,:root[data-skin=mac] .fx0.k1{background:linear-gradient(165deg,#2b8df0,#0066cc)}:root[data-skin=mac] .pill.y{color:#fff}:root[data-skin=mac] .cal .td b,:root[data-skin=mac] .cal .td.fri b{color:#fff}
 :root[data-skin=mac] .hero.sfh{background:linear-gradient(165deg,#2c2c30,#17171a);border-color:#2c2c30}:root[data-skin=mac] .hero.sfh :is(b,div,span,small,.mu){color:#fff!important}:root[data-skin=mac] .hero.sfh .fl{color:#8fd0ff!important}
+.dcc{color:var(--ok);border-color:var(--ok)}.sr2 s{font-size:.9rem}#dq{margin-bottom:8px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Marcellus&family=Noto+Serif+Bengali:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap&text=0123456789" rel="stylesheet">
 <style id="flipcss">
@@ -429,7 +430,7 @@ var DP=null;
 window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();DP=ev;const b=$('#ib');if(b)b.style.display='block'});
 window.addEventListener('appinstalled',()=>{DP=null;const b=$('#ib');if(b)b.style.display='none'});
 function installApp(){if(DP){DP.prompt();DP=null}$('#pm').style.display='none'}
-const APP_VER='2026.12.27.18';$('#av').textContent=APP_VER;
+const APP_VER='2026.12.27.19';$('#av').textContent=APP_VER;
 const vcmp=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1}return 0};
 async function doUpdate(btn){
  if(!navigator.onLine){alert('No internet connection — you need to be online to update');return}
@@ -700,7 +701,10 @@ const g2={
  Bundle:'পুদিনা পাতা|পেঁয়াজ কলি|মূলা শাক|পাট শাক|হেলেঞ্চা শাক|লাউ ডগা|কচুর শাক|কচুর লতি|সজনে ডাঁটা|থানকুনি পাতা|শুশনি শাক|গিমা শাক|সরিষা শাক|মেথি শাক|বথুয়া শাক|নটে শাক|কাঁচা মরিচ আঁটি|কলমি|পালং|পুঁই ডাটা|ডাঁটা শাক|ধনে পাতা আঁটি|সবুজ পেঁয়াজ'};
 for(const u in g2)g2[u].split('|').forEach(n=>{if(!D0[n])D0[n]={u}});
 })();
-const iT=x=>x.u=='Gram'?(+x.q||0)/100*(+x.up||0):(+x.q||0)*(+x.up||0);
+const iG=x=>x.u=='Gram'?(+x.q||0)/100*(+x.up||0):(+x.q||0)*(+x.up||0),r2=n=>Math.round(n*100)/100,iD=x=>Math.min(iG(x),Math.max(0,+x.dc||0)),iT=x=>iG(x)-iD(x);
+/* ছাড় আর যত দিলেন: একটা লিখলে অন্যটা নিজে বসে */
+function ivPay(){const q=parseQ($('#xq').value),g=r2(iG({u:$('#xu').value,q,up:nv('xp')||0})),t=v('xa'),p=nv('xa');$('#xd').value=t&&g&&p<g?cm(r2(g-p)):'';ivCalc(1)}
+function setD(n){$('#xd').value=n?cm(n):'';ivCalc()}
 const fp=n=>'৳'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
 const fq=n=>String(+Number(n).toFixed(2));
 const fqd=n=>{n=+n;const w=Math.floor(n+1e-9),r=Math.round((n-w)*100)/100,m={0.25:'¼',0.5:'½',0.75:'¾'}[r];return m?String(w||'')+m:fq(n)};
@@ -722,8 +726,8 @@ function dict(){const o={};for(const k in D0)o[k]={u:D0[k].u};
  INV().slice().sort((a,b)=>a.d>b.d?1:-1).forEach(v=>v.items.forEach(i=>{if(i.n)o[i.n]={u:i.u,up:i.up||(o[i.n]&&o[i.n].up)||0}}));
  PB().forEach(p=>{o[p.n]={u:p.u,up:p.up}});return o}
 function setUnit(u){const s=$('#xu');if(s&&UN.includes(u)){s.value=u;LU=u}}
-function ivCalc(){const xu=$('#xu');if(!xu)return;const u=xu.value,q=parseQ($('#xq').value),up=nv('xp')||0;
- $('#xl').textContent='Unit price ('+UL[u]+')';$('#xql').textContent='Quantity ('+u+')';$('#xt').textContent=fp(iT({u,q,up}));LU=u;
+function ivCalc(pay){const xu=$('#xu');if(!xu)return;const u=xu.value,q=parseQ($('#xq').value),up=nv('xp')||0;
+ $('#xl').textContent='Unit price ('+UL[u]+')';$('#xql').textContent='Quantity ('+u+')';LU=u;{const g=r2(iG({u,q,up})),dc=nv('xd')||0,t=r2(iT({u,q,up,dc})),er=$('#xe'),pv=nv('xa')||0;$('#xt').textContent=fp(t);$('#xg').textContent=dc>0&&g&&dc<=g?fp(g)+' − '+fp(dc)+' discount':'';if(!pay)$('#xa').value=dc>0&&g&&dc<=g?(t?cm(t):'0'):'';$('#xa').placeholder=g?cm(g):'0';er.textContent=dc>g&&g?'Discount cannot be more than '+fp(g)+'.':(dc>0||v('xa'))&&!g?'Enter the quantity and unit price first.':pay&&pv>g?'That is more than the price, '+fp(g)+'. Correct the unit price instead.':'';document.querySelectorAll('#dq .qk').forEach(b=>b.classList.toggle('on',+b.dataset.d==dc))}
  const qc=$('#qc');if(qc){const sets={Kg:[.25,.5,.75,1,1.5,2,5],Litre:[.25,.5,.75,1,1.5,2,5],Dozen:[.5,1,2],Gram:[50,100,250,500],Piece:[1,2,4,6,12],Bundle:[1,2,3,5],Packet:[1,2,3,5,10],Plate:[1,2,4,6,12],Box:[1,2,3,5],Bottle:[1,2,3,5,6],Tin:[1,2,3,5],Bag:[1,2,3,5],Pair:[1,2,3],Set:[1,2,3],Roll:[1,2,3,5,10]};
   qc.innerHTML=(sets[u]||[]).map(n=>'<button type="button" class="sm qk'+(Math.abs(q-n)<1e-9?' on':'')+'" onclick="setQ('+n+')">'+QL(u,n)+'</button>').join('')}
  const h=$('#xh');if(h){const n=($('#xn').value||'').trim().toLowerCase(),p=PB().find(x=>x.n.trim().toLowerCase()==n);h.textContent=(p&&up&&!EII&&(p.up!=up))?'Saved price '+fp(p.up)+' → '+fp(up)+' will be saved for future items. Past lists keep their old price.':''}}
@@ -762,8 +766,8 @@ function pbRow(p){
  return `<div class="le"><div class="lx"><b>${e(p.n)}</b></div><span class="chip">${p.u}</span><b style="white-space:nowrap">${fp(p.up)}<small class="mu"> / ${p.u=='Gram'?'100 g':p.u}</small></b><div class="eb"><button class="sm" title="Edit" onclick="EP=${p.id};R()">✎</button><button class="sm" title="Remove" onclick="dP(${p.id})">✕</button></div></div>`}
 function uP(id){const a=nv('pp');if(!a)return;const p=PB().find(x=>x.id==id);if(!p)return;p.u=$('#pu').value;p.up=a;p.t=Date.now();EP=null;sv();R()}
 function dP(id){if(!confirm('Remove this saved price? (Past lists are not affected.)'))return;S.pb=PB().filter(x=>x.id!=id);if(EP==id)EP=null;sv();R()}
-function invRow(x){const t=iT(x);
- return `<div class="si ${x.dn?'dn':''}" style="--pc:${x.dn?'var(--ok)':'var(--ac)'}"><input type="checkbox" ${x.dn?'checked':''} ${x.posted?'disabled':''} onchange="tX(${x.id})" title="Bought"><div class="sb2"><b class="sn">${e(x.n)}</b><div class="chips"><span class="chip">📦 ${QL(x.u,x.q)}</span><span class="chip">${x.up?fp(x.up)+' / '+(x.u=='Gram'?'100 g':x.u):'No price'}</span>${x.posted?'<span class="chip" style="color:var(--ok);border-color:var(--ok)">✓ In expenses</span>':''}</div></div><div class="sr2"><b class="sp2">${f(t)}</b><div><button class="sm" onclick="EII=${x.id};R();scrollTo(0,0)">✎</button> <button class="sm" onclick="dX(${x.id})">✕</button></div></div></div>`}
+function invRow(x){const t=iT(x),dc=iD(x);
+ return `<div class="si ${x.dn?'dn':''}" style="--pc:${x.dn?'var(--ok)':'var(--ac)'}"><input type="checkbox" ${x.dn?'checked':''} ${x.posted?'disabled':''} onchange="tX(${x.id})" title="Bought"><div class="sb2"><b class="sn">${e(x.n)}</b><div class="chips"><span class="chip">📦 ${QL(x.u,x.q)}</span><span class="chip">${x.up?fp(x.up)+' / '+(x.u=='Gram'?'100 g':x.u):'No price'}</span>${dc?`<span class="chip dcc">${fp(dc)} off</span>`:''}${x.posted?'<span class="chip" style="color:var(--ok);border-color:var(--ok)">✓ In expenses</span>':''}</div></div><div class="sr2">${dc?`<s class="mu" aria-label="Before discount ${fp(iG(x))}">${fp(iG(x))}</s> `:''}<b class="sp2">${f(t)}</b><div><button class="sm" onclick="EII=${x.id};R();scrollTo(0,0)">✎</button> <button class="sm" onclick="dX(${x.id})">✕</button></div></div></div>`}
 function vInv(iv){
  const I=iv.items,tot=I.reduce((a,x)=>a+iT(x),0),bt=I.filter(x=>x.dn).reduce((a,x)=>a+iT(x),0),rem=tot-bt,pc=tot?Math.round(bt/tot*100):0;
  const np=I.filter(x=>x.dn&&!x.posted).reduce((a,x)=>a+iT(x),0);
@@ -776,11 +780,13 @@ function vInv(iv){
  <select id="xu" onchange="ivCalc()">${UN.map(u=>`<option${u==dv.u?' selected':''}>${u}</option>`).join('')}</select></div>
  <div class="row"><div class="fld"><label id="xql">Quantity</label><input id="xq" type="text" inputmode="decimal" placeholder="0" value="${dv.q?fq(dv.q):''}" oninput="ivCalc()" onfocus="hs()"></div><div class="fld"><label id="xl">Unit price</label><input id="xp" type="text" inputmode="decimal" placeholder="0" value="${cm(dv.up)}" oninput="fm(this);ivCalc()" onfocus="hs()"></div></div>
  <div class="qc" id="qc"></div>
+ <div class="row" style="grid-template-columns:1fr 1fr"><div class="fld"><label for="xd">Discount (৳)</label><input id="xd" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="${cm(dv.dc)}" oninput="fm(this);ivCalc()" onfocus="hs()" onkeydown="if(event.key=='Enter')aX()"></div><div class="fld"><label for="xa">Or price after discount</label><input id="xa" type="text" inputmode="decimal" autocomplete="off" placeholder="0" oninput="fm(this);ivPay()" onfocus="hs()" onkeydown="if(event.key=='Enter')aX()"></div></div>
+ <div class="qc" id="dq">${[1,2,5,10,20].map(n=>`<button type="button" class="sm qk" data-d="${n}" onclick="setD(${n})">৳${n} off</button>`).join('')}<button type="button" class="sm" onclick="setD(0)">No discount</button></div><div id="xe" class="bad" role="alert" style="font-size:.9rem;margin:-2px 0 8px"></div>
  <div id="xh" style="font-size:.8rem;color:var(--ac);margin:-2px 0 10px"></div>
- <div class="hero" style="padding:10px;margin-bottom:10px"><small>Item total</small><b id="xt" style="font-size:1.5rem">৳0</b></div>
+ <div class="hero" style="padding:10px;margin-bottom:10px"><small>Item total</small><b id="xt" style="font-size:1.5rem">৳0</b><span id="xg" class="mu" style="display:block"></span></div>
  <div class="row"><button class="bt" onclick="aX()">${ed?'Update':'+ Add item'}</button>${ed?'<button class="sm" onclick="EII=null;R()">Cancel</button>':''}</div></div>
  <div class="gl"><h2>🧾 Items</h2>${I.length?I.map(invRow).join(''):'<p class="mu" style="text-align:center;margin:14px 0">No items yet. Start typing a name above ✨</p>'}
- ${I.length?`<div style="margin-top:14px"><div class="ml"><span class="mu">Remaining to buy</span><b class="bad">${f(rem)}</b></div><div class="ml"><span class="mu">Bought</span><b class="ok">${f(bt)}</b></div><div class="ml tt"><span>Grand total</span><b style="color:var(--ac)">${f(tot)}</b></div></div>
+ ${I.length?`<div style="margin-top:14px"><div class="ml"><span class="mu">Remaining to buy</span><b class="bad">${f(rem)}</b></div><div class="ml"><span class="mu">Bought</span><b class="ok">${f(bt)}</b></div>${I.some(iD)?`<div class="ml"><span class="mu">Price before discount</span><b>${fp(I.reduce((a,x)=>a+iG(x),0))}</b></div><div class="ml"><span class="mu">Discount you got</span><b class="ok">− ${fp(I.reduce((a,x)=>a+iD(x),0))}</b></div>`:''}<div class="ml tt"><span>Grand total</span><b style="color:var(--ac)">${f(tot)}</b></div></div>
  ${np>0?`<button class="bt" style="margin-top:12px;width:100%" onclick="postInv()">Add bought items to expenses (${f(np)})</button>`:''}`:''}</div>`}
 /* ================= Invoice PDF (premium look, A4, no external library) ================= */
 const IFF='"Noto Sans Bengali","Inter","Segoe UI",system-ui,sans-serif',IW=794,IH=1123,ISC=2;
@@ -803,7 +809,7 @@ async function invPDF(mode){
  if(mode===true)mode='share';if(mode===false||!mode)mode='dl';
  const iv=INV().find(x=>x.id==SID);if(!iv||!iv.items.length)return alert('আগে লিস্টে আইটেম যোগ করুন');
  const tot=iv.items.reduce((a,x)=>a+iT(x),0),bt=iv.items.filter(x=>x.dn).reduce((a,x)=>a+iT(x),0);
- const txt='🧾 বাজারের ইনভয়েস INV-'+iv.d.replace(/-/g,'')+'\n📅 '+dlong(iv.d)+'\n🛒 '+iv.items.length+'টি আইটেম\n💰 মোট: '+fp(tot)+'\n✅ কেনা: '+fp(bt)+'\n⏳ বাকি: '+fp(tot-bt)+'\n— Excellence';
+ const txt='🧾 বাজারের ইনভয়েস INV-'+iv.d.replace(/-/g,'')+'\n📅 '+dlong(iv.d)+'\n🛒 '+iv.items.length+'টি আইটেম'+(iv.items.some(iD)?'\n🏷 ছাড়: '+fp(iv.items.reduce((a,x)=>a+iD(x),0)):'')+'\n💰 মোট: '+fp(tot)+'\n✅ কেনা: '+fp(bt)+'\n⏳ বাকি: '+fp(tot-bt)+'\n— Excellence';
  const name='Invoice-INV-'+iv.d.replace(/-/g,'')+'.pdf';
  let w=null;
  if(mode=='view'){try{w=window.open('','_blank');if(w&&w.document)w.document.title='Generating PDF…'}catch(x){w=null}}
@@ -817,8 +823,8 @@ async function invPDF(mode){
   alert('এই ডিভাইসে সরাসরি ফাইল শেয়ার সম্ভব নয়। PDF ডাউনলোড হয়েছে — যেকোনো অ্যাপে ফাইলটি অ্যাটাচ করে পাঠান।')}
  catch(x){try{w&&w.close()}catch(z){}if(x&&x.name=='AbortError')return;alert('PDF তৈরি করা যায়নি: '+(x&&x.message||x))}}
 function aX(){const n=v('xn');if(!n){$('#xn').focus();return}const q=parseQ(v('xq'));if(!q||q<=0){alert('Please enter a quantity');$('#xq').focus();return}
- const iv=INV().find(x=>x.id==SID);if(!iv)return;const o={n,u:$('#xu').value,q,up:nv('xp')||0};
- if(EII){Object.assign(iv.items.find(x=>x.id==EII),o);EII=null}else{iv.items.push({id:Date.now(),...o,dn:false});savePB(o.n,o.u,o.up)}
+ const iv=INV().find(x=>x.id==SID);if(!iv)return;const o={n,u:$('#xu').value,q,up:nv('xp')||0},dc=r2(nv('xd')||0),g=r2(iG(o));if(dc<0||dc>g||(v('xa')&&nv('xa')>g)){ivCalc(v('xa')&&nv('xa')>g?1:0);$(dc>g?'#xd':'#xa').focus();return}if(dc)o.dc=dc;
+ if(EII){const x0=iv.items.find(x=>x.id==EII);delete x0.dc;Object.assign(x0,o);EII=null}else{iv.items.push({id:Date.now(),...o,dn:false});savePB(o.n,o.u,o.up)}
  sv();R();setTimeout(()=>{const i=$('#xn');i&&i.focus()},0)}
 function tX(id){const iv=INV().find(x=>x.id==SID),x=iv&&iv.items.find(a=>a.id==id);if(x){x.dn=!x.dn;sv();R()}}
 function dX(id){const iv=INV().find(x=>x.id==SID);if(!iv)return;iv.items=iv.items.filter(a=>a.id!=id);if(EII==id)EII=null;sv();R()}
@@ -1299,7 +1305,7 @@ document.addEventListener('change',ev=>{if(ev.target.id=='atd'&&ev.target.value)
 const BNW='শূন্য এক দুই তিন চার পাঁচ ছয় সাত আট নয় দশ এগারো বারো তেরো চৌদ্দ পনেরো ষোলো সতেরো আঠারো উনিশ বিশ একুশ বাইশ তেইশ চব্বিশ পঁচিশ ছাব্বিশ সাতাশ আটাশ ঊনত্রিশ ত্রিশ একত্রিশ বত্রিশ তেত্রিশ চৌত্রিশ পঁয়ত্রিশ ছত্রিশ সাঁইত্রিশ আটত্রিশ ঊনচল্লিশ চল্লিশ একচল্লিশ বিয়াল্লিশ তেতাল্লিশ চুয়াল্লিশ পঁয়তাল্লিশ ছেচল্লিশ সাতচল্লিশ আটচল্লিশ ঊনপঞ্চাশ পঞ্চাশ একান্ন বায়ান্ন তিপ্পান্ন চুয়ান্ন পঞ্চান্ন ছাপ্পান্ন সাতান্ন আটান্ন ঊনষাট ষাট একষট্টি বাষট্টি তেষট্টি চৌষট্টি পঁয়ষট্টি ছেষট্টি সাতষট্টি আটষট্টি ঊনসত্তর সত্তর একাত্তর বাহাত্তর তিয়াত্তর চুয়াত্তর পঁচাত্তর ছিয়াত্তর সাতাত্তর আটাত্তর ঊনআশি আশি একাশি বিরাশি তিরাশি চুরাশি পঁচাশি ছিয়াশি সাতাশি আটাশি ঊননব্বই নব্বই একানব্বই বিরানব্বই তিরানব্বই চুরানব্বই পঁচানব্বই ছিয়ানব্বই সাতানব্বই আটানব্বই নিরানব্বই'.split(' ');
 const words=n=>{n=Math.round(n);if(!n)return BNW[0];const o=[];const c=Math.floor(n/1e7);if(c)o.push(words(c)+' কোটি');n%=1e7;[[1e5,'লাখ'],[1e3,'হাজার'],[100,'শত']].forEach(([d,w])=>{const q=Math.floor(n/d);if(q)o.push(BNW[q]+(d==100?'':' ')+w);n%=d});if(n)o.push(BNW[n]);return o.join(' ')};
 const cT=x=>x&&typeof x=='object'?x.t+(x.s?' ('+x.s+')':''):x;
-DOC.bazar=i=>{const iv=INV().find(x=>x.id==i),I=iv.items,t=invTot(iv),b=I.filter(x=>x.dn).reduce((a,x)=>a+iT(x),0),nb=I.filter(x=>x.dn).length,no='INV-'+iv.d.replace(/-/g,'');return{title:'বাজারের ইনভয়েস',brand:1,no,file:'Invoice-'+no,meta:[['তারিখ',WD[DT(iv.d).getDay()]+', '+fdb(iv.d)],['মোট আইটেম',bn(I.length)+'টি'],['কেনা হয়েছে',bn(nb)+' / '+bn(I.length)]],cols:[['আইটেম',.4],['পরিমাণ',.2],['দর',.2,1],['দাম',.2,1]],rows:I.map(x=>[{t:x.n,s:x.dn?'কেনা হয়েছে':'কেনা বাকি',c:x.dn?'#15803d':'#b45309'},QL(x.u,x.q),x.up?fpb(x.up)+(x.u=='Gram'?' /১০০ গ্রাম':''):'-',fpb(iT(x))]),subs:[['কেনা হয়েছে',fpb(b)],['কেনা বাকি',fpb(t-b)]],total:['সর্বমোট',fpb(t)],amt:t,stamp:I.length&&nb==I.length?['সম্পন্ন','#15803d']:['চলমান','#b45309'],thanks:1}};
+DOC.bazar=i=>{const iv=INV().find(x=>x.id==i),I=iv.items,t=invTot(iv),b=I.filter(x=>x.dn).reduce((a,x)=>a+iT(x),0),nb=I.filter(x=>x.dn).length,no='INV-'+iv.d.replace(/-/g,'');return{title:'বাজারের ইনভয়েস',brand:1,no,file:'Invoice-'+no,meta:[['তারিখ',WD[DT(iv.d).getDay()]+', '+fdb(iv.d)],['মোট আইটেম',bn(I.length)+'টি'],['কেনা হয়েছে',bn(nb)+' / '+bn(I.length)]],cols:[['আইটেম',.4],['পরিমাণ',.2],['দর',.2,1],['দাম',.2,1]],rows:I.map(x=>[{t:x.n,s:(x.dn?'কেনা হয়েছে':'কেনা বাকি')+(iD(x)?', ছাড় '+fpb(iD(x)):''),c:x.dn?'#15803d':'#b45309'},QL(x.u,x.q),x.up?fpb(x.up)+(x.u=='Gram'?' /১০০ গ্রাম':''):'-',fpb(iT(x))]),subs:[...(I.some(iD)?[['ছাড়ের আগে দাম',fpb(I.reduce((a,x)=>a+iG(x),0))],['মোট ছাড়','− '+fpb(I.reduce((a,x)=>a+iD(x),0))]]:[]),['কেনা হয়েছে',fpb(b)],['কেনা বাকি',fpb(t-b)]],total:['সর্বমোট',fpb(t)],amt:t,stamp:I.length&&nb==I.length?['সম্পন্ন','#15803d']:['চলমান','#b45309'],thanks:1}};
 const paint=d=>{const W=1240,H=1754,M=84,U=W-2*M,P=[],INK='#191430',MU='#6d6785',G1='#f6dc8c',G2='#c99a26';let c,y;
  const gold=(a,b,x,z)=>{const g=c.createLinearGradient(a,b,x,z);g.addColorStop(0,G1);g.addColorStop(.5,'#ddb544');g.addColorStop(1,G2);return g},dark=(a,b,x,z)=>{const g=c.createLinearGradient(a,b,x,z);g.addColorStop(0,'#0d0b1c');g.addColorStop(1,'#2c2157');return g};
  const box=(x,Y,w,h,r,fill,st)=>{rr(c,x,Y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}if(st){c.strokeStyle=st;c.lineWidth=2;c.stroke()}};
